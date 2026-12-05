@@ -1,0 +1,11 @@
+{
+  "id": "switch-track-height",
+  "reason": "In standards mode the switch track halves need a definite parent height to fill the track. Size the sliding inner elements to their wrapper so the background and icons align with the thumb in Firefox and Chrome.",
+  "edits": [
+    {
+      "file": "css/clickSlider-prototype.css",
+      "before": ".onoffswitch .onoffswitch-inner-wrapper .onoffswitch-inner {\n  width: 150%;\n  margin-left: -50%;\n  transition: margin 0.3s ease-in-out 0s;\n  z-index: 1;\n}\n.onoffswitch .onoffswitch-inner-wrapper .timer-onoffswitch-inner {\n  width: 150%;\n  margin-left: -50%;\n  z-index: 1;\n}",
+      "after": ".onoffswitch .onoffswitch-inner-wrapper .onoffswitch-inner {\n  width: 150%;\n  height: 100%;\n  margin-left: -50%;\n  transition: margin 0.3s ease-in-out 0s;\n  z-index: 1;\n}\n.onoffswitch .onoffswitch-inner-wrapper .timer-onoffswitch-inner {\n  width: 150%;\n  height: 100%;\n  margin-left: -50%;\n  z-index: 1;\n}"
+    }
+  ]
+}

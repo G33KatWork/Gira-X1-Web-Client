@@ -12,6 +12,7 @@
     "009-content-height.json",
     "010-detail-dimensions.json",
     "011-modern-detail-layout.json",
-    "012-firefox-blind-slider.json"
+    "012-firefox-blind-slider.json",
+    "013-switch-track-height.json"
   ]
 }

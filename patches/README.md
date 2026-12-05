@@ -22,6 +22,7 @@ There is no fuzzy matching against changed vendor bundles.
 | 010 | Size detail flip wrappers and SVG knob hosts; remove the dimmer's table layout |
 | 011 | Use the vendor's modern flex detail layout in Firefox as well as Chrome |
 | 012 | Draw and enable blind and slat slider thumbs in Firefox |
+| 013 | Give on/off switches a full-height track in Firefox and Chrome |
 
 Patch 009 retains the child views' existing header-height calculations. The
 Firefox failure was reproduced with room data in the DOM but a zero-height
@@ -42,6 +43,10 @@ layout classes directly in the two detail templates, without spoofing a browser.
 The blind and slat sliders likewise style only WebKit range thumbs and disable
 pointer events on the range inputs. Patch 012 supplies a Firefox thumb and enables
 input on those two sliders, so their handles render and accept dragging.
+
+The on/off switch track halves use percentage heights. In standards mode,
+their inner container needs an explicit height. Patch 013 sizes it to the
+track wrapper so the background fills the track and the icons align with the thumb.
 
 Disposable browser checks exercised demo dimmers in Firefox and Chrome at
 1280×900, 900×1200, 1280×600, and 1920×1080. Dial/button centers agree within one
