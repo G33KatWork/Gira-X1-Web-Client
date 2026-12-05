@@ -11,8 +11,9 @@ import tempfile
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_INSTALLER = "SmartHomeSetup_win32-x64-release-6.0.72.exe"
-INSTALLER_URL = f"https://download.gira.de/data3/{DEFAULT_INSTALLER}"
+DEFAULT_VERSION = "6.0.85"
+DEFAULT_INSTALLER = f"SmartHomeSetup_win32-x64-release-{DEFAULT_VERSION}.exe"
+INSTALLER_URL = f"https://partner.gira.com/data3/{DEFAULT_INSTALLER}"
 
 
 def download_installer():
@@ -175,17 +176,13 @@ location.replace(target);
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("installer", nargs="?", type=Path,
-                        help="Use the sole .exe beside this script, or download Gira 6.0.72 if none exists")
+                        help=f"Use a specific installer, or download and cache Gira {DEFAULT_VERSION}")
     parser.add_argument("--innoextract", default=os.environ.get("INNOEXTRACT"), help="Use an existing extractor")
     args = parser.parse_args()
     try:
         executable = extractor(args.innoextract)
-        installer = args.installer
-        if installer is None:
-            installers = sorted(ROOT.glob("*.exe"))
-            if len(installers) > 1:
-                raise ValueError("Specify an installer: python3 setup.py /path/to/SmartHomeSetup.exe")
-            installer = installers[0] if installers else download_installer()
+        # Stale downloads may remain beside the script after an upgrade.
+        installer = args.installer if args.installer is not None else download_installer()
         installer = installer.resolve(strict=True)
         build(installer, executable)
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:

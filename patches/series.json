@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "tested_versions": ["6.0.72"],
+  "tested_versions": ["6.0.72", "6.0.85"],
   "patches": [
     "001-context-menu.json",
     "002-browser-zoom.json",

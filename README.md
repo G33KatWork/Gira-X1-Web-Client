@@ -23,15 +23,15 @@ python3 server.py
 
 Open **http://127.0.0.1:8080/**. Stop the server with Ctrl+C.
 
-If no `.exe` is present beside `setup.py`, setup downloads
-[Gira Smart Home 6.0.72](https://download.gira.de/data3/SmartHomeSetup_win32-x64-release-6.0.72.exe)
-and keeps the installer there for subsequent runs. An existing installer is reused.
-Interrupted downloads are discarded so the next run can retry.
+By default, setup downloads and caches Gira Smart Home 6.0.85 beside `setup.py`.
+Subsequent runs reuse that installer. Interrupted downloads are discarded so the
+next run can retry. [Gira installer download](https://partner.gira.com/data3/SmartHomeSetup_win32-x64-release-6.0.85.exe)
 
-For a newer installer, or when multiple installers are present:
+Pass the installer path to build a different version. Use the 6.0.72 installer
+to roll back.
 
 ```sh
-python3 setup.py /path/to/SmartHomeSetup-new.exe
+python3 setup.py /path/to/SmartHomeSetup_win32-x64-release-6.0.72.exe
 ```
 
 Setup uses the installed innoextract, extracts the installer temporarily, applies
@@ -156,6 +156,10 @@ exactly once; changed or ambiguous anchors stop setup for review rather than
 silently applying a patch to a new release. `web/build-manifest.json` records
 the installer hash, extractor version, patch hashes, and generated asset hashes.
 Matching anchors alone do not prove a newer release works.
+
+Version 6.0.85 passed demo checks in Firefox and Chromium for startup, room
+navigation, settings, switches, dimmer layout, and blind and slat dragging. Live
+X1 verification for 6.0.85 is pending.
 
 Version 6.0.72 was checked in Chrome and Firefox against a real X1: login, room
 rendering, and live sensor reads worked. Firefox required the explicit content

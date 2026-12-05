@@ -1,6 +1,6 @@
 # Browser patches
 
-`series.json` defines patch order and reviewed application versions. Run
+`series.json` defines patch order and browser-tested application versions. Run
 `python3 setup.py` from the project root to extract a fresh copy of the installer
 and apply the complete series. Do not edit the generated `web/` directly.
 
@@ -55,9 +55,13 @@ and timer transitions, climate-control rendering, and settings navigation were
 also exercised. These are demo checks, not device
 control writes.
 
+All 16 edit anchors match exactly once in series order on both 6.0.72 and 6.0.85.
+The 6.0.85 demo checks in Firefox and Chromium covered startup, settings, room
+navigation, switch toggling, dimmer layout, and blind and slat dragging.
+
 For a new installer, inspect any failing source fragment before adjusting the
 smallest relevant patch. Verify startup, demo, settings, browser defaults, and
-live room rendering in Chrome and Firefox, then update `tested_versions`.
+affected controls in Chrome and Firefox before updating `tested_versions`.
 Never weaken the single-match requirement merely to accept a new release.
 
 The build manifest records patch hashes and before/after hashes of modified
